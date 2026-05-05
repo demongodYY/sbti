@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SBTI 趣味测试</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">中文版增强版</p>
+          <h1>SBTI 趣味测试</h1>
+          <p class="hero-text">
+            这是一版更完整的中文娱乐向测试：31 道题、27 种结果、分页作答、本地保存历史记录。
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="primary-button" id="fill-demo">一键填入示例答案</button>
+            <button type="button" class="ghost-button" id="reset-form">重新开始</button>
+          </div>
+          <p class="draft-tip" id="draft-tip" hidden>
+            已恢复你上次未提交的作答进度。
+          </p>
+        </div>
+
+        <section class="hero-card" aria-label="测试说明">
+          <p class="hero-card-label">玩法说明</p>
+          <ul class="band-list">
+            <li><span>31 题</span> 分 5 页完成，支持中途继续</li>
+            <li><span>27 型</span> 根据多维度得分计算主结果和第二候选</li>
+            <li><span>本地保存</span> 可存多个人的测试历史</li>
+          </ul>
+        </section>
+      </header>
+
+      <main class="layout">
+        <section class="test-column">
+          <form id="sbti-form" class="app-form">
+            <section class="panel intro-panel">
+              <div class="section-heading">
+                <p class="section-step">Intro</p>
+                <div>
+                  <h2>开始测试</h2>
+                  <p>先写昵称，再按页完成题目。你刷新网页也不会丢进度。</p>
+                </div>
+              </div>
+
+              <label>
+                你的昵称
+                <input type="text" name="nickname" placeholder="比如：小鱼 / Alex / 路人甲" />
+              </label>
+
+              <div class="progress-wrap" aria-label="答题进度">
+                <div class="progress-meta">
+                  <span id="page-indicator">第 1 / 5 页</span>
+                  <span id="answer-indicator">已回答 0 / 31</span>
+                </div>
+                <div class="progress-bar">
+                  <div class="progress-fill" id="progress-fill"></div>
+                </div>
+              </div>
+            </section>
+
+            <section class="panel question-panel">
+              <div class="section-heading">
+                <p class="section-step" id="page-step">Page 1</p>
+                <div>
+                  <h2 id="page-title">当前题目</h2>
+                  <p id="page-copy">每题选择一个最像你的答案。</p>
+                </div>
+              </div>
+
+              <div id="questions-container" class="question-stack"></div>
+
+              <p class="form-hint" id="form-hint">做完全部 31 题后即可生成结果。</p>
+
+              <div class="actions">
+                <button type="button" class="ghost-button" id="prev-page">上一页</button>
+                <button type="button" class="ghost-button" id="next-page">下一页</button>
+                <button type="submit" class="primary-button" id="submit-test">生成结果</button>
+              </div>
+            </section>
+          </form>
+
+          <section class="panel history-panel">
+            <div class="section-heading">
+              <p class="section-step">History</p>
+              <div>
+                <h2>已保存结果</h2>
+                <p>本地保存在当前浏览器中，适合一台设备多人轮流测试。</p>
+              </div>
+            </div>
+
+            <div id="history-empty" class="empty-state">还没有保存过任何测试结果。</div>
+            <div id="history-list" class="history-list"></div>
+          </section>
+        </section>
+
+        <aside class="results-panel panel" aria-live="polite">
+          <div class="results-top">
+            <p class="section-step">Result</p>
+            <h2>测试结果</h2>
+            <p class="results-copy">
+              结果会展示主类型、第二候选、维度概况，以及一段偏娱乐化的人物解读。
+            </p>
+          </div>
+
+          <div class="result-badge" id="result-code">--</div>
+          <div class="status-banner" id="result-title">等待作答</div>
+
+          <dl class="metrics">
+            <div>
+              <dt>昵称</dt>
+              <dd id="result-name">--</dd>
+            </div>
+            <div>
+              <dt>关键词</dt>
+              <dd id="result-tags">--</dd>
+            </div>
+            <div>
+              <dt>第二候选</dt>
+              <dd id="result-secondary">--</dd>
+            </div>
+            <div>
+              <dt>完成度</dt>
+              <dd id="result-progress">0 / 31</dd>
+            </div>
+          </dl>
+
+          <section class="result-section">
+            <h3>类型解读</h3>
+            <p class="result-description" id="result-description">
+              先去左边开始答题，或者点“一键填入示例答案”快速体验。
+            </p>
+          </section>
+
+          <section class="result-section">
+            <h3>高分维度</h3>
+            <ul class="dimension-list" id="dimension-list">
+              <li>完成测试后显示。</li>
+            </ul>
+          </section>
+
+          <div class="actions result-actions">
+            <button type="button" class="primary-button" id="save-result">保存本次结果</button>
+            <button type="button" class="ghost-button" id="download-share">下载分享图</button>
+            <button type="button" class="ghost-button" id="restart-test">重新测试</button>
+          </div>
+
+          <div class="share-preview" id="share-preview" hidden>
+            <p class="section-step">Share</p>
+            <h3>分享图预览</h3>
+            <img id="share-image" alt="测试结果分享图预览" />
+          </div>
+        </aside>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
